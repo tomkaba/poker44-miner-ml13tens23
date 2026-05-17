@@ -100,7 +100,7 @@ class Miner(BaseMinerNeuron):
         self.model_manifest = build_local_model_manifest(
             repo_root=repo_root,
             implementation_files=[
-                repo_root / "weights" / "gen13_tens21_160_4_hardened.ts",
+                repo_root / "weights" / "gen13_tens23_170_10_heavy_hardened.ts",
                 Path(__file__).resolve(),
                 repo_root / "poker44" / "__init__.py",
                 repo_root / "poker44" / "base" / "miner.py",
@@ -112,13 +112,13 @@ class Miner(BaseMinerNeuron):
                 repo_root / "poker44" / "validator" / "synapse.py",
             ],
             defaults={
-                "model_name": "poker44_ml13tens21",
-                "model_version": "13.21",
+                "model_name": "poker44_ml13tens23",
+                "model_version": "13.23",
                 "framework": "pytorch-torchscript",
                 "license": "MIT",
-                "repo_url": "https://github.com/tomkaba/poker44-miner-ml13tens21",
+                "repo_url": "https://github.com/tomkaba/poker44-miner-ml13tens23",
                 "repo_commit": git_commit,
-                "notes": "Gen13Tens21 neural network scorer (POT=160, AAF=4)",
+                "notes": "Gen13Tens23 neural network scorer (POT=170, AAF=10, heavy)",
                 "open_source": True,
                 "inference_mode": "local",
                 "training_data_statement": "Trained with benchmark groundtruth",
@@ -199,7 +199,7 @@ class Miner(BaseMinerNeuron):
             chunks=chunks,
         )
 
-        bt.logging.info(f"Scored {len(chunks)} chunks with scorer ml13tens21.")
+        bt.logging.info(f"Scored {len(chunks)} chunks with scorer ml13tens23.")
         return synapse
 
     @staticmethod
@@ -310,6 +310,6 @@ if __name__ == "__main__":
         bt.logging.info("Miner running...")
         while True:
             bt.logging.info(
-                f"Miner UID: {miner.uid} | Incentive: {float(miner.metagraph.I[miner.uid])} | Scorer: ml13tens21"
+                f"Miner UID: {miner.uid} | Incentive: {float(miner.metagraph.I[miner.uid])} | Scorer: ml13tens23"
             )
             time.sleep(60)
